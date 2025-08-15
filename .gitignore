@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.blend
+*.blend1
+blender/**/*.jpg
+blender/**/*.jpg.import
+blender/**/*.png
+blender/**/*.png.import
+exports

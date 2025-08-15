@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bv55bcq4hv5ym"]
+
+[ext_resource type="Shader" uid="uid://c6twl8omxaoba" path="res://materials/laser/laser_shader.gdshader" id="1_w3pml"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_w3pml")
+shader_parameter/z_near = 0.05
+shader_parameter/z_far = 30.0
+shader_parameter/camera_view_matrix = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/camera_projection_matrix = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)

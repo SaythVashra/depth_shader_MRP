@@ -1,0 +1,126 @@
+[gd_scene load_steps=11 format=3 uid="uid://u6ggd437wkw1"]
+
+[ext_resource type="Script" uid="uid://biym7fgcha6j5" path="res://scenes/player/movement.gd" id="1_dovo2"]
+[ext_resource type="Script" uid="uid://cwsnd03kuwint" path="res://scenes/player/look_at_mouse.gd" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://d0i1sdh8xm58f" path="res://scenes/player/flashlight.gd" id="6_75vfm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_75vfm"]
+friction = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x7p2l"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8afob"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7p2l"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dovo2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmlin"]
+albedo_color = Color(0, 0, 1, 1)
+
+[node name="player" type="RigidBody3D"]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_75vfm")
+
+[node name="player_collision_shape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_x7p2l")
+
+[node name="gun_pivot" type="Node3D" parent="player_collision_shape"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="gun" type="MeshInstance3D" parent="player_collision_shape/gun_pivot"]
+unique_name_in_owner = true
+transform = Transform3D(0.25, 0, 0, 0, -1.09278e-08, -0.25, 0, 0.25, -1.09278e-08, 0, 0, 0.854808)
+gi_mode = 0
+mesh = SubResource("CapsuleMesh_x7p2l")
+
+[node name="bullet_spawn_point" type="Node3D" parent="player_collision_shape/gun_pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.23147)
+
+[node name="gun_ray" type="RayCast3D" parent="player_collision_shape/gun_pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.30175)
+target_position = Vector3(0, 0, 5000)
+
+[node name="flashlight" type="SpotLight3D" parent="player_collision_shape/gun_pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -0.718114, 0.695925, 0, -0.695925, -0.718114, 0, 0, 1.28196)
+light_color = Color(1, 1, 0.956863, 1)
+light_energy = 3.0
+shadow_enabled = true
+spot_range = 11.4498
+spot_angle = 52.3214
+
+[node name="omni_light_3d" type="OmniLight3D" parent="player_collision_shape/gun_pivot/flashlight"]
+light_energy = 0.01
+light_size = 1.0
+light_specular = 0.0
+omni_range = 9.657
+omni_attenuation = 0.1
+
+[node name="uv_flashlight" type="SpotLight3D" parent="player_collision_shape/gun_pivot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -0.718114, 0.695925, 0, -0.695925, -0.718114, 0, 0, 1.28196)
+visible = false
+light_color = Color(0.572549, 0, 0.956863, 1)
+light_energy = 0.1
+shadow_enabled = true
+spot_range = 11.4498
+spot_angle = 52.3214
+
+[node name="omni_light_3d2" type="OmniLight3D" parent="player_collision_shape/gun_pivot/uv_flashlight"]
+visible = false
+light_color = Color(0.572549, 0, 0.956863, 1)
+light_energy = 0.01
+light_size = 1.0
+light_specular = 0.0
+light_cull_mask = 4294967293
+omni_range = 9.657
+omni_attenuation = 0.1
+
+[node name="player_mesh" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+gi_mode = 0
+mesh = SubResource("CapsuleMesh_8afob")
+surface_material_override/0 = SubResource("StandardMaterial3D_x7p2l")
+
+[node name="camera_target" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.970296, -0.241922, 0, 0.241922, 0.970296, 0, 0, 0)
+
+[node name="player_camera" type="Camera3D" parent="camera_target"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 45, 0)
+cull_mask = 1048573
+fov = 21.4
+far = 100.0
+
+[node name="camera_target_debug" type="MeshInstance3D" parent="camera_target"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+visible = false
+mesh = SubResource("SphereMesh_dovo2")
+surface_material_override/0 = SubResource("StandardMaterial3D_gmlin")
+
+[node name="Behaviour" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 31.459, 0)
+
+[node name="movement" type="Node3D" parent="Behaviour"]
+unique_name_in_owner = true
+script = ExtResource("1_dovo2")
+
+[node name="look_at_mouse" type="Node3D" parent="Behaviour"]
+unique_name_in_owner = true
+script = ExtResource("2_gmlin")
+
+[node name="flashlight" type="Node3D" parent="Behaviour"]
+script = ExtResource("6_75vfm")

@@ -1,0 +1,186 @@
+[gd_scene load_steps=9 format=3 uid="uid://bma07s8qijhif"]
+
+[ext_resource type="PackedScene" uid="uid://cr3j3apdenbk3" path="res://blender/stage.blend" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://u6ggd437wkw1" path="res://scenes/player/player.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://batloxkg12mif" path="res://bullet_handling.gd" id="3_h2yge"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_h2yge")
+ambient_light_energy = 0.0
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="Curve3D" id="Curve3D_0xm2m"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(6.347, 1.492, 0, 1)
+emission = Color(2.5110884, 1.6191105, 0, 1)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1bvp3")
+
+[node name="stage" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="Lights" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9688485, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7485585, 1.9645224, 12.224625)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5840492, 1.9645224, 28.663696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.932209, 1.9645224, 28.663696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.190506, 1.9645224, 12.366947)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.190506, 1.9645224, 27.787527)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.015278, 1.9645224, -3.0536346)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.14263, 1.9645224, -12.165794)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.43938, 1.9645224, -12.165794)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.927666, 1.9645224, -28.287308)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.265259, 1.9645224, -28.199696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.959061, 1.9645224, -28.199696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.168192, 1.9645224, -28.199696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.969612, 1.9645224, -28.199696)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.969612, 1.9645224, -15.758093)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D16" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.969612, 1.9645224, -3.2288723)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D17" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.987114, 1.9645224, -3.2288723)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D18" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.65415, 1.9645224, -3.2288723)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.313262, 1.9645224, -8.823009)
+shadow_enabled = true
+omni_range = 13.991
+omni_attenuation = 0.0
+
+[node name="player" parent="." instance=ExtResource("2_0xm2m")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9144833, 0, -3.4962351)
+
+[node name="shooting" type="Node3D" parent="."]
+script = ExtResource("3_h2yge")
+
+[node name="bullet" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="bullet_path" type="Path3D" parent="bullet"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.2314667)
+curve = SubResource("Curve3D_0xm2m")
+
+[node name="bullet_hide_timer" type="Timer" parent="bullet"]
+unique_name_in_owner = true
+wait_time = 0.25
+one_shot = true
+
+[node name="bullet_trail" type="CSGPolygon3D" parent="bullet"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 1.2314667)
+cast_shadow = 0
+polygon = PackedVector2Array(-0.05, -0.05, -0.05, 0.05, 0.05, 0.05, 0.05, -0.05)
+mode = 2
+path_node = NodePath("../bullet_path")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+material = SubResource("StandardMaterial3D_h2yge")
