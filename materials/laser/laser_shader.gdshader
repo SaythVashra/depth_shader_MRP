@@ -9,7 +9,7 @@ render_mode unshaded, cull_back, fog_disabled;
 
 uniform sampler2D depth_texture : hint_depth_texture;
 
-uniform sampler2D viewport_depth_texture : source_color;
+uniform sampler2D viewport_depth_texture : source_color, filter_nearest;
 uniform mat4 camera_view_matrix;
 uniform mat4 camera_projection_matrix;
 
@@ -49,11 +49,15 @@ void fragment() {
     shadow_uv.y = 1.0 - shadow_uv.y; // Invert Y axis.
 
     float shadow_map_depth = texture(viewport_depth_texture, shadow_uv.xy).r;
-
+	
+	vec3 green_color = vec3(0.0, 0.2, 0.025);
+	
     if (shadow_map_depth < fragment_linear_depth) {
         discard;
+		ALBEDO.rgb = green_color;
+		//ALPHA = 0.25;
     } else {
-        ALBEDO.rgb = vec3(0.0, 0.2, 0.025);
+        ALBEDO.rgb = green_color;
 		//ALBEDO.rgb = vec3(shadow_map_depth);
 		//ALBEDO.rgb = texture(viewport_depth_texture, UV).xxx;
     }
