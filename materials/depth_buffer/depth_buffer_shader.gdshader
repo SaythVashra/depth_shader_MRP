@@ -31,9 +31,9 @@ void fragment() {
 	view.xyz /= view.w;
 
 	float linear_depth = -view.z;
-	//linear_depth = clamp(linear_depth / z_far, 0, 1);
+	linear_depth = clamp(linear_depth / z_far, 0, 1);
 	//linear_depth = remap(z_near, z_far, 0.0, 1.0, linear_depth);
-	linear_depth = z_near * z_far / (z_far - linear_depth * (z_near - z_far));
+	//linear_depth = z_near * z_far / (z_far - linear_depth * (z_near - z_far));
 
 	ALBEDO = vec3(linear_depth);
 }
